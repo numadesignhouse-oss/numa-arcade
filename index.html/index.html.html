@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUMA Arcade — Luxury Homepage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f4ee;
+      --panel:rgba(255,255,255,.78);
+      --panel-strong:#fcfbf8;
+      --ink:#24211d;
+      --muted:#6f6a63;
+      --line:rgba(112,100,83,.16);
+      --gold:#b79a5f;
+      --gold-soft:#d7c29a;
+      --shadow:0 22px 50px rgba(54,44,30,.10);
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:18px;
+      --pill:999px;
+      --max:1400px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:Inter,system-ui,-apple-system,sans-serif;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(215,194,154,.20), transparent 18%),
+        radial-gradient(circle at 86% 26%, rgba(183,154,95,.14), transparent 18%),
+        linear-gradient(180deg,#fbfaf7 0%,#f4f0e8 100%);
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0; z-index:-2; pointer-events:none;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.58), rgba(255,255,255,.10)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200' viewBox='0 0 1200 1200'%3E%3Crect width='1200' height='1200' fill='%23f7f4ee'/%3E%3Cg opacity='0.12'%3E%3Cpath d='M0 150 C 280 90, 420 250, 700 180 S 980 120, 1200 190' stroke='%23c9c0b0' stroke-width='2' fill='none'/%3E%3Cpath d='M0 420 C 180 360, 360 520, 620 450 S 920 390, 1200 470' stroke='%23d8d1c3' stroke-width='2' fill='none'/%3E%3Cpath d='M0 760 C 220 700, 400 840, 660 790 S 930 730, 1200 820' stroke='%23cec6b6' stroke-width='2' fill='none'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
+    }
+
+    .shell{max-width:var(--max); margin:0 auto; padding:22px}
+    .nav{
+      position:sticky; top:16px; z-index:30;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:rgba(252,251,248,.76);
+      backdrop-filter:blur(18px);
+      box-shadow:0 16px 36px rgba(50,40,25,.07);
+      margin-bottom:18px;
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      padding:16px 20px;
+      flex-wrap:wrap;
+    }
+    .brand{display:flex; align-items:center; gap:14px}
+    .mark{
+      width:44px; height:44px; border-radius:50%;
+      display:grid; place-items:center;
+      background:linear-gradient(145deg,var(--gold-soft),var(--gold));
+      color:#fff; font-family:"Cormorant Garamond",serif; font-size:26px; font-weight:600;
+      box-shadow:inset 0 2px 3px rgba(255,255,255,.5), 0 12px 25px rgba(183,154,95,.24);
+    }
+    .brand-copy strong{
+      display:block;
+      font-size:13px; letter-spacing:.24em; text-transform:uppercase;
+    }
+    .brand-copy span{
+      display:block; font-size:12px; color:var(--muted); margin-top:2px;
+    }
+
+    .nav-links, .nav-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+    .nav-link, .btn{
+      appearance:none; border:none; text-decoration:none; cursor:pointer; font:inherit;
+    }
+    .nav-link{
+      color:var(--muted);
+      padding:10px 14px;
+      border-radius:var(--pill);
+      transition:.2s ease;
+    }
+    .nav-link:hover{background:rgba(183,154,95,.10); color:var(--ink)}
+    .pill{
+      padding:10px 14px;
+      border-radius:var(--pill);
+      border:1px solid var(--line);
+      background:#fff;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .btn-gold{
+      padding:11px 18px;
+      border-radius:var(--pill);
+      background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+      color:#fff;
+      font-weight:600;
+      box-shadow:0 12px 24px rgba(183,154,95,.22);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:18px;
+    }
+
+    .card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+      backdrop-filter:blur(8px);
+    }
+
+    .hero{
+      min-height:520px;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+    }
+    .hero-copy{
+      padding:46px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:
+        radial-gradient(circle at 16% 24%, rgba(215,194,154,.20), transparent 15%),
+        radial-gradient(circle at 82% 18%, rgba(183,154,95,.14), transparent 15%),
+        linear-gradient(180deg, rgba(255,255,255,.48), rgba(255,255,255,.16));
+    }
+    .kicker{
+      font-size:11px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .hero h1{
+      margin:12px 0 10px;
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(58px,7vw,98px);
+      line-height:.92;
+      letter-spacing:-.03em;
+      font-weight:500;
+      color:#bda36f;
+    }
+    .hero p{
+      max-width:560px;
+      margin:0 0 24px;
+      font-size:18px;
+      line-height:1.7;
+      color:var(--muted);
+    }
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap}
+    .btn-primary, .btn-secondary, .mini-btn{
+      padding:14px 22px;
+      border-radius:var(--pill);
+      font-weight:600;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+      color:#fff;
+      box-shadow:0 12px 24px rgba(183,154,95,.18);
+    }
+    .btn-secondary{
+      background:#fff;
+      color:var(--ink);
+      border:1px solid var(--line);
+    }
+
+    .hero-media{
+      position:relative;
+      min-height:520px;
+      background:#ece6dc;
+      overflow:hidden;
+    }
+    .hero-video{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter:brightness(.92) saturate(.96);
+    }
+    .hero-media::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(29,22,14,.20)),
+        radial-gradient(circle at 50% 50%, transparent 0 28%, rgba(255,255,255,.14) 70%, rgba(255,255,255,.22) 100%);
+      pointer-events:none;
+    }
+    .video-badge{
+      position:absolute;
+      left:22px; bottom:22px;
+      z-index:2;
+      display:flex; align-items:center; gap:10px;
+      padding:12px 14px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.34);
+      background:rgba(255,255,255,.80);
+      backdrop-filter:blur(14px);
+      box-shadow:0 14px 30px rgba(24,16,8,.16);
+    }
+    .video-dot{
+      width:10px; height:10px; border-radius:50%;
+      background:#d7b260; box-shadow:0 0 0 6px rgba(215,178,96,.14);
+    }
+    .video-badge strong{
+      display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    }
+    .video-badge span{display:block; font-size:12px; color:var(--muted)}
+
+    .stack{display:grid; gap:18px}
+    .two-up{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+
+    .panel-pad{padding:28px}
+    .panel-title{
+      display:flex; align-items:end; justify-content:space-between; gap:14px; margin-bottom:18px;
+    }
+    .panel-title h2{
+      margin:6px 0 0;
+      font-family:"Cormorant Garamond",serif;
+      font-size:40px;
+      line-height:1;
+      font-weight:500;
+    }
+    .panel-title p{
+      margin:0; font-size:14px; color:var(--muted);
+    }
+
+    .game-grid{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:14px;
+    }
+    .game-card{
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(246,242,236,.90));
+      box-shadow:0 10px 24px rgba(60,48,32,.08);
+      padding:14px;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .game-card:hover, .game-card.active{
+      transform:translateY(-3px);
+      border-color:rgba(183,154,95,.36);
+      box-shadow:0 16px 30px rgba(60,48,32,.12);
+    }
+    .thumb{
+      aspect-ratio:1/.9;
+      border-radius:18px;
+      background:linear-gradient(180deg,#f2eee6,#e9e2d5);
+      border:1px solid rgba(183,154,95,.18);
+      display:grid; place-items:center;
+      margin-bottom:12px;
+      overflow:hidden;
+    }
+    .mini-label{
+      font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); font-weight:600;
+    }
+    .game-name{
+      margin:7px 0 12px;
+      font-family:"Cormorant Garamond",serif;
+      font-size:28px;
+      line-height:1;
+    }
+    .mini-btn{
+      width:100%;
+      padding:11px 14px;
+      background:#fff;
+      border:1px solid var(--line);
+    }
+
+    .reward{
+      min-height:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background:
+        radial-gradient(circle at 18% 26%, rgba(215,194,154,.18), transparent 14%),
+        radial-gradient(circle at 86% 76%, rgba(183,154,95,.14), transparent 16%),
+        linear-gradient(180deg, rgba(255,255,255,.95), rgba(246,241,234,.94));
+    }
+    .reward .kicker{margin-bottom:6px}
+    .ring{
+      width:118px; height:118px; border-radius:50%;
+      display:grid; place-items:center;
+      margin:18px 0 14px;
+      background:linear-gradient(145deg,#fff,#efe7d8);
+      border:1px solid rgba(183,154,95,.26);
+      box-shadow:inset 0 2px 4px rgba(255,255,255,.95), 0 14px 28px rgba(183,154,95,.16);
+      font-size:54px;
+    }
+    .reward h3{
+      margin:0;
+      font-family:"Cormorant Garamond",serif;
+      font-size:38px;
+      font-weight:500;
+    }
+    .reward .item{
+      font-family:"Cormorant Garamond",serif;
+      font-size:34px;
+      margin:8px 0 6px;
+    }
+    .reward .sub{margin:0 0 18px; color:var(--muted)}
+
+    .stage{
+      min-height:610px;
+      display:grid; place-items:center;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(215,194,154,.20), transparent 15%),
+        radial-gradient(circle at 88% 78%, rgba(183,154,95,.12), transparent 18%),
+        linear-gradient(180deg, rgba(255,255,255,.74), rgba(243,238,231,.82));
+    }
+    .stage-inner{width:min(100%, 540px); text-align:center}
+    .stage-frame{
+      width:min(100%, 500px);
+      margin:0 auto;
+      border-radius:28px;
+      border:1px solid rgba(183,154,95,.18);
+      box-shadow:0 20px 40px rgba(59,46,30,.10);
+      background:linear-gradient(180deg,#f7f4ee,#efe8dc);
+      padding:24px;
+    }
+    .stage-board{
+      aspect-ratio:.78;
+      border-radius:22px;
+      background:linear-gradient(180deg,#ffffff,#f2ede4);
+      border:1px solid rgba(183,154,95,.14);
+      position:relative;
+      overflow:hidden;
+      display:grid; place-items:center;
+    }
+    .stage-title{
+      font-family:"Cormorant Garamond",serif;
+      font-size:44px;
+      margin:18px 0 4px;
+      font-weight:500;
+    }
+    .stage-sub{margin:0; color:var(--muted)}
+
+    .premium-grid{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:12px;
+    }
+    .premium-card{
+      border:1px solid var(--line);
+      border-radius:20px;
+      overflow:hidden;
+      background:rgba(255,255,255,.88);
+      box-shadow:0 8px 22px rgba(60,48,32,.08);
+    }
+    .premium-img{
+      height:140px;
+      background:linear-gradient(135deg,#d9cfbf,#f4eee4);
+      display:grid; place-items:center;
+      font-size:42px;
+    }
+    .premium-body{padding:12px}
+    .premium-body strong{
+      display:block;
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      line-height:1.35;
+      margin-bottom:5px;
+    }
+    .premium-body p{
+      margin:0 0 10px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.45;
+    }
+
+    .journey{
+      display:grid;
+      gap:18px;
+    }
+    .quote{
+      text-align:left;
+      padding:8px 0 4px;
+    }
+    .quote h2{
+      margin:0 0 14px;
+      font-family:"Cormorant Garamond",serif;
+      font-size:64px;
+      line-height:.92;
+      font-weight:500;
+    }
+
+    .stat-row{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-bottom:16px;
+    }
+    .stat{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      padding:14px;
+      text-align:center;
+    }
+    .stat strong{
+      display:block;
+      font-family:"Cormorant Garamond",serif;
+      font-size:34px;
+      font-weight:500;
+    }
+    .stat span{
+      display:block;
+      color:var(--muted);
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+    }
+
+    .mini-panels{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    .mini-panel{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      padding:16px;
+    }
+    .mini-panel h3{
+      margin:0 0 10px;
+      font-size:13px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .activity-list, .leader-list{
+      display:grid;
+      gap:8px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+    .activity-list li, .leader-list li{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-size:14px;
+      padding:8px 0;
+      border-bottom:1px solid rgba(112,100,83,.10);
+    }
+    .activity-list li:last-child, .leader-list li:last-child{border-bottom:none}
+    .muted{color:var(--muted)}
+
+    footer{
+      margin-top:18px;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:rgba(252,251,248,.78);
+      backdrop-filter:blur(14px);
+      box-shadow:0 14px 34px rgba(50,40,25,.06);
+      padding:22px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    footer h4{
+      margin:0 0 12px;
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    footer a, footer p{
+      display:block;
+      margin:0 0 8px;
+      color:var(--ink);
+      text-decoration:none;
+      font-size:14px;
+    }
+
+    .peg-board{
+      width:100%; height:100%; position:relative;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.08));
+    }
+    .peg{
+      position:absolute;
+      width:7px; height:7px; border-radius:50%;
+      background:#c3a15e;
+      box-shadow:0 0 0 2px rgba(195,161,94,.12);
+    }
+    .slot{
+      position:absolute;
+      bottom:22px;
+      width:10px; height:48px; border-radius:8px;
+      background:linear-gradient(180deg,#ceb074,#a8843f);
+      opacity:.82;
+    }
+
+    .hero-note{
+      margin-top:16px;
+      font-size:13px;
+      color:var(--muted);
+    }
+    code{
+      background:rgba(183,154,95,.10);
+      padding:2px 6px;
+      border-radius:8px;
+      font-size:.95em;
+    }
+
+    @media (max-width: 1180px){
+      .grid, .hero, .two-up, .footer-grid {grid-template-columns:1fr}
+      .game-grid, .premium-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .mini-panels{grid-template-columns:1fr}
+      .quote h2{font-size:54px}
+    }
+    @media (max-width: 760px){
+      .shell{padding:14px}
+      .hero-copy{padding:28px}
+      .panel-pad{padding:20px}
+      .game-grid, .premium-grid {grid-template-columns:1fr 1fr}
+      .quote h2{font-size:42px}
+      .stat-row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="nav">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="mark">N</div>
+          <div class="brand-copy">
+            <strong>NUMA Arcade</strong>
+            <span>Luxury digital entry experience</span>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a class="nav-link" href="#games">Games</a>
+          <a class="nav-link" href="#stage">Active Game</a>
+          <a class="nav-link" href="#rewards">Rewards</a>
+          <a class="nav-link" href="#journey">Journey</a>
+        </div>
+        <div class="nav-actions">
+          <div class="pill">Member: J. Doe | 5,400 pts</div>
+          <button class="btn btn-gold" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Play Online</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="card hero">
+      <div class="hero-copy">
+        <div class="kicker">Hero Section</div>
+        <h1>PLAY ONLINE</h1>
+        <p>Choose your game. Unlock your rewards. This version is built to feel like a real NUMA homepage, with a luxury editorial shell and a usable video hero.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Enter Arcade</button>
+          <button class="btn btn-secondary" onclick="toggleMute()">Toggle Sound</button>
+        </div>
+        <div class="hero-note">To use your own video, place it in the same folder and replace <code>hero-video.mp4</code> in the HTML if needed.</div>
+      </div>
+      <div class="hero-media">
+        <video id="heroVideo" class="hero-video" autoplay muted loop playsinline poster="">
+          <source src="hero-video.mp4" type="video/mp4">
+        </video>
+        <div class="video-badge">
+          <div class="video-dot"></div>
+          <div>
+            <strong>Hero Video Active</strong>
+            <span>Use your own campus / arcade fly-in clip here</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid" style="margin-top:18px">
+      <div class="stack">
+        <section class="card panel-pad" id="games">
+          <div class="panel-title">
+            <div>
+              <div class="kicker">Game Select Section</div>
+              <h2>Choose Your Game</h2>
+            </div>
+            <p>Simple, luxury, and actually usable.</p>
+          </div>
+
+          <div class="game-grid">
+            <article class="game-card active" data-game="Spin">
+              <div class="thumb"><div style="font-size:56px">🎡</div></div>
+              <div class="mini-label">NUMA ARCADE</div>
+              <div class="game-name">Spin</div>
+              <button class="mini-btn">Play</button>
+            </article>
+            <article class="game-card" data-game="Claw">
+              <div class="thumb"><div style="font-size:56px">🕹️</div></div>
+              <div class="mini-label">NUMA ARCADE</div>
+              <div class="game-name">Claw</div>
+              <button class="mini-btn">Play</button>
+            </article>
+            <article class="game-card" data-game="Plinko">
+              <div class="thumb"><div style="font-size:56px">◆</div></div>
+              <div class="mini-label">NUMA ARCADE</div>
+              <div class="game-name">Plinko</div>
+              <button class="mini-btn">Play</button>
+            </article>
+            <article class="game-card" data-game="Gumball">
+              <div class="thumb"><div style="font-size:56px">🔮</div></div>
+              <div class="mini-label">NUMA ARCADE</div>
+              <div class="game-name">Gumball</div>
+              <button class="mini-btn">Play</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="card stage panel-pad" id="stage">
+          <div class="stage-inner">
+            <div class="kicker">Active Game Area</div>
+            <div class="stage-frame">
+              <div class="stage-board">
+                <div class="peg-board" id="pegBoard"></div>
+              </div>
+            </div>
+            <div class="stage-title" id="stageTitle">Active Game: Spin</div>
+            <p class="stage-sub" id="stageSub">A premium shell for your selected arcade experience.</p>
+          </div>
+        </section>
+
+        <section class="card reward panel-pad" id="rewards">
+          <div class="kicker">Reward / Reveal Area</div>
+          <div class="ring">💍</div>
+          <h3>Congratulations</h3>
+          <div class="item" id="rewardName">Gold Signet Ring</div>
+          <p class="sub" id="rewardSub">Reveal logic can be connected later.</p>
+          <button class="btn btn-secondary">Redeem Now</button>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card reward panel-pad" style="min-height:330px">
+          <div class="kicker">Reward / Reveal Area</div>
+          <div class="ring">💍</div>
+          <h3>Congratulations</h3>
+          <div class="item">Gold Signet Ring</div>
+          <p class="sub">This side panel mirrors your screenshot layout.</p>
+          <button class="btn btn-secondary">Redeem Now</button>
+        </section>
+
+        <section class="card panel-pad">
+          <div class="panel-title">
+            <div>
+              <div class="kicker">Premium Rewards Gallery</div>
+              <h2>Premium Rewards</h2>
+            </div>
+            <p>Editorial card layout, not debug boxes.</p>
+          </div>
+          <div class="premium-grid">
+            <article class="premium-card">
+              <div class="premium-img">⌚</div>
+              <div class="premium-body">
+                <strong>Leather Watch</strong>
+                <p>Premium accessory reward preview.</p>
+                <button class="mini-btn">Enquire</button>
+              </div>
+            </article>
+            <article class="premium-card">
+              <div class="premium-img">🖊️</div>
+              <div class="premium-body">
+                <strong>Bespoke Pen</strong>
+                <p>Minimal luxury reward card.</p>
+                <button class="mini-btn">Enquire</button>
+              </div>
+            </article>
+            <article class="premium-card">
+              <div class="premium-img">🗿</div>
+              <div class="premium-body">
+                <strong>Unique Sculpture</strong>
+                <p>Placeholder until final product imagery.</p>
+                <button class="mini-btn">Enquire</button>
+              </div>
+            </article>
+            <article class="premium-card">
+              <div class="premium-img">👜</div>
+              <div class="premium-body">
+                <strong>Canvas Tote Bag</strong>
+                <p>Simple luxury merch placement.</p>
+                <button class="mini-btn">Enquire</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card panel-pad journey" id="journey">
+          <div class="quote">
+            <div class="kicker">Continue Your Journey</div>
+            <h2>“Continue<br>Your Journey”</h2>
+            <button class="btn btn-primary">Pick Your Wings</button>
+          </div>
+
+          <div>
+            <div class="stat-row">
+              <div class="stat"><strong>5,400</strong><span>Points</span></div>
+              <div class="stat"><strong>12</strong><span>Plays</span></div>
+              <div class="stat"><strong>4</strong><span>Wins</span></div>
+            </div>
+
+            <div class="mini-panels">
+              <div class="mini-panel">
+                <h3>User Profile & Status</h3>
+                <ul class="activity-list">
+                  <li><span>Member</span><strong>J. Doe</strong></li>
+                  <li><span>Level</span><strong>Gold</strong></li>
+                  <li><span>Verified</span><strong>Yes</strong></li>
+                </ul>
+              </div>
+              <div class="mini-panel">
+                <h3>Recent Activity</h3>
+                <ul class="activity-list">
+                  <li><span>Spin</span><strong>+50 pts</strong></li>
+                  <li><span>Plinko</span><strong>Claimed Reward</strong></li>
+                  <li><span>Gumball</span><strong>+20 pts</strong></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mini-panel" style="margin-top:14px">
+              <h3>Leaderboard</h3>
+              <ol class="leader-list">
+                <li><span>1. username</span><strong>5,400 pts</strong></li>
+                <li><span>2. postnaro2</span><strong>2,400 pts</strong></li>
+                <li><span>3. alsanta</span><strong>1,400 pts</strong></li>
+                <li><span>4. username</span><strong>1,000 pts</strong></li>
+                <li><span>5. anareso</span><strong>+50 pts</strong></li>
+              </ol>
+            </div>
+
+            <div class="mini-panel" style="margin-top:14px">
+              <h3>Need Assistance?</h3>
+              <p class="muted" style="margin:0 0 8px">Use this block for support links, FAQs, and contact.</p>
+              <ul class="activity-list">
+                <li><span>How do I claim a reward?</span><strong>→</strong></li>
+                <li><span>Where can I find game rules?</span><strong>→</strong></li>
+                <li><span>How do I redeem my points?</span><strong>→</strong></li>
+              </ul>
+              <button class="btn btn-secondary" style="margin-top:12px">Contact Us</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <h4>NUMA</h4>
+          <a href="#">About Numa</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+        <div>
+          <h4>Arcade</h4>
+          <a href="#">Games</a>
+          <a href="#">Rewards</a>
+          <a href="#">Member Access</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#">FAQs</a>
+          <a href="#">Contact</a>
+          <a href="#">Claims</a>
+        </div>
+        <div>
+          <h4>Social</h4>
+          <p>Instagram</p>
+          <p>X / Twitter</p>
+          <p>YouTube</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const games = [
+      {name:'Spin', reward:'Gold Signet Ring', sub:'Classic chance-based reveal with premium item logic.'},
+      {name:'Claw', reward:'Collector Key Charm', sub:'Mechanical-style grab game with curated merchandise.'},
+      {name:'Plinko', reward:'Marble Arcade Token', sub:'Drop-path style game with luxury visual styling.'},
+      {name:'Gumball', reward:'Mystery Capsule Prize', sub:'Quick-reveal experience for smaller drop rewards.'}
+    ];
+
+    const rewardName = document.getElementById('rewardName');
+    const rewardSub = document.getElementById('rewardSub');
+    const stageTitle = document.getElementById('stageTitle');
+    const stageSub = document.getElementById('stageSub');
+    const cards = document.querySelectorAll('.game-card');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        cards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        const game = games.find(g => g.name === card.dataset.game);
+        stageTitle.textContent = 'Active Game: ' + game.name;
+        stageSub.textContent = game.sub;
+        rewardName.textContent = game.reward;
+        rewardSub.textContent = game.sub;
+      });
+    });
+
+    function toggleMute(){
+      const v = document.getElementById('heroVideo');
+      v.muted = !v.muted;
+    }
+
+    function buildPegs(){
+      const board = document.getElementById('pegBoard');
+      const rows = 7;
+      const cols = 8;
+      for(let r=0;r<rows;r++){
+        const count = cols - (r % 2 === 0 ? 0 : 1);
+        for(let c=0;c<count;c++){
+          const peg = document.createElement('div');
+          peg.className = 'peg';
+          const xOffset = r % 2 === 0 ? 9 : 15;
+          peg.style.left = (xOffset + c * 11.2) + '%';
+          peg.style.top = (12 + r * 10.5) + '%';
+          board.appendChild(peg);
+        }
+      }
+      for(let i=0;i<8;i++){
+        const slot = document.createElement('div');
+        slot.className = 'slot';
+        slot.style.left = (11 + i * 10.4) + '%';
+        board.appendChild(slot);
+      }
+    }
+    buildPegs();
+  </script>
+</body>
+</html>
